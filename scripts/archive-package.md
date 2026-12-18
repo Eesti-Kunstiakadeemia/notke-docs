@@ -8,8 +8,8 @@
 
 ```bash
 node scripts/build-archive-package.mjs \
-  --out ./out/notke-naidispakett \
-  --title "Notke näidispakett" \
+  --out ./out/notke-arhiiv \
+  --title "Notke arhiivipakett" \
   --image kujutis1.jpg --image kujutis2.tif \
   --with-pyramid --zip
 ```
@@ -18,7 +18,7 @@ node scripts/build-archive-package.mjs \
 
 ```bash
 node scripts/build-archive-package.mjs \
-  --out ./out/notke-naidis --title "Notke näidispakett" \
+  --out ./out/notke-arhiiv --title "Notke arhiivipakett" \
   --from https://uuringud.notke.eu --include-drafts --tree PV-V1 --tree PV-V3-KK-F1 --zip
 ```
 
@@ -57,7 +57,7 @@ Vajalik: Node 20+, ImageMagick (`magick`), esmakordselt internet (Mirador tõmma
 ## Mis paketis on
 
 ```
-notke-naidispakett/
+notke-arhiiv/
   README.md            # ET + EN juhend lõppkasutajale (ka algajale Windowsi kasutajale)
   index.html           # sisukord: lehed puuna (pages.parent_id)
   view.html            # 2D lehed (Mirador)
@@ -104,7 +104,7 @@ notke-naidispakett/
 ## PDF-kataloog
 
 ```bash
-node scripts/build-archive-pdf.mjs --package ./out/notke-naidis   # → ./out/notke-naidis.pdf
+node scripts/build-archive-pdf.mjs --package ./out/notke-arhiiv   # → ./out/notke-arhiiv.pdf
 ```
 
 Igal lehel on päises Notke logo (vektor; `public/notke-logo.svg`, vajadusel `public/wp-frame/logo.svg`) ja tekst "Bernt Notke teoste uuringud" punaselt, nagu notke.eu-l. Font on Suisse Intl (repos); notke.eu pealkirjafont AkzidGroProLigExt on litsentseeritud ja seda ei kasutata. Päis on tabeli `thead`, mis kordub brauseri trükis igal lehel. Vaatamiseks tavakasutajale: üks fail, ei vaja vaatajat ega serverit. Järjekord on sama mis sisukorra puus; 2D piltidel on annotatsioonid nummerdatult, 3D lehtedel neli vaadet (eest, küljelt, tagant, teiselt küljelt). Pildid on vähendatud (pikem külg kuni 1600 px), originaalfaili nimi on iga pildi juures.
@@ -117,7 +117,7 @@ Piirangud: pole PDF/A; video ja interaktiivne 3D puuduvad; 3D vaated eeldavad, e
 
 ## Genereerimine serveris (proovitöövoog)
 
-`.github/workflows/archive-package.yml` ehitab paketi GitHub Actionsis (kõigi avaldatud lehtedega u 2 tundi) ja annab artefaktina `notke-naidis-saadetis` (PDF + pakett ZIP-ina, säilib 7 päeva). Preservicasse midagi ei saadeta. Töövoog käivitub ainult käsitsi (`workflow_dispatch`): Directuse nupust või GitHubi Actions-vaatest. Vaikimisi `source=prod` ja `include_drafts=false`, st paketti lähevad ainult `published` lehed.
+`.github/workflows/archive-package.yml` ehitab paketi GitHub Actionsis (kõigi avaldatud lehtedega u 2 tundi) ja annab artefaktina `notke-arhiiv-saadetis` (PDF + pakett ZIP-ina, säilib 7 päeva). Preservicasse midagi ei saadeta. Töövoog käivitub ainult käsitsi (`workflow_dispatch`): Directuse nupust või GitHubi Actions-vaatest. Vaikimisi `source=prod` ja `include_drafts=false`, st paketti lähevad ainult `published` lehed.
 
 Preservicasse viiakse **ZIP ja PDF**. Preservica pakib ZIP-i automaatselt lahti; ZIP-i sees olev ZIP jääb ZIP-iks (proovitud 2026-12-08).
 
