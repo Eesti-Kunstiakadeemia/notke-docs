@@ -1,4 +1,5 @@
 - [Avaleht](README.md)
+- [Arhiivipaketi koostamine ja Preservicasse saatmine (juhend Directuse kasutajale)](docs/arhiivipaketi-juhend.md)
 - [3D-mudelite glTF eksport (2026-09-28)](docs/3d-model-gltf-export.md)
 - [TAGASI-nupu loogika (issue #10)](docs/back-button.md)
 - [IIIF Collection endpoint (issue #47)](docs/iiif-collection.md)
