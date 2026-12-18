@@ -42,10 +42,10 @@ vahel valinud vale, peidetud canvas'e kontrollid).
 > ("a long choice-layer label … is truncated"). Vt
 > [docs/info-popover.md](info-popover.md).
 
-### Maastikvaates jäid zoom-nupud ekraanist välja
+### Rõhtvaates jäid zoom-nupud ekraanist välja
 
 `.clover-iiif-image-openseadragon`'il oli fikseeritud `min-height: 400px`
-— lühemas (nt maastik-mobiili) vaateaknas kui 400px lükkas see konteineri
+— lühemas (nt rõhtasendis mobiili) vaateaknas kui 400px lükkas see konteineri
 tegelikust vaateaknast kõrgemaks, ja `bottom: 24px` positsioneeritud
 zoom-nupud jäid nähtava ala alla. Fix: `min-height: min(400px, 100%)`.
 
