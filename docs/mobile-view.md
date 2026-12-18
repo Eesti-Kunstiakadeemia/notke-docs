@@ -1,4 +1,4 @@
-# Mobiilivaade (2026-09-04)
+# Mobiilivaade
 
 Kokkuvõte IIIF-vaaturi ja külgriba/drawer mobiiliparandustest. Testid:
 **tests/mobile-view.spec.ts** (päris brauseri
@@ -34,7 +34,7 @@ mis ei arvestanud zoom-nuppude tegelikku pikslilaiust ega nende endi
 `.iiif-choice-stack` (mitte jagatud `.iiif--img` juur — viimane oleks
 vahel valinud vale, peidetud canvas'e kontrollid).
 
-> **Järelmärkus (2026-09-07, issue #41):** i-nupu töö lisas Choice Image
+> **Järelmärkus (2026-09-07):** i-nupu töö lisas Choice Image
 > body'dele `label`-i (`directus_files.title`), mille choice-liugur hakkas
 > kihi-siltidena kuvama (varem tühi). Pikad pealkirjad lükkasid liuguri
 > uuesti zoom-nuppude peale. `.iiif-choice-label` sai `max-width` +
@@ -149,7 +149,7 @@ npx playwright test tests/mobile-view.spec.ts
 
 ---
 
-## 4. Drawer'ite ikoonid ja punased aktsendid (issue #75)
+## 4. Drawer'ite ikoonid ja punased aktsendid
 
 Mobiilis (`@media (max-width: $bp-lg)`; desktop muutmata):
 
@@ -164,7 +164,7 @@ Mobiilis (`@media (max-width: $bp-lg)`; desktop muutmata):
 
 Testid: `mobile drawer icons and red accents` failis `tests/mobile-view.spec.ts`.
 
-**Järeltäiendus (issue #75):** drawer'i pealkiri (vasak ja parem) on 64px kõrge
+**Järeltäiendus:** drawer'i pealkiri (vasak ja parem) on 64px kõrge
 (24px ülaserv + 40px rida), nii et selle keskjoon kattub nupu (top 24, 40px)
 keskjoonega; vahe pealkirja (h2) ja esimese punkti (ul) vahel täpselt 67px. Parema drawer'i
 viimane punkt on "Avalehele" (`m.home`, `messages/*.json`; must paks tekst, punane
@@ -180,7 +180,7 @@ külgriba ja keerib pärast renderit (`pendingAnchor` + efekt) valitud
 annotatsioonini Uurimismeetodid-tabis. Test: `mobile: clicking an annotation
 opens it in the sidebar` (`tests/mobile-view.spec.ts`, fikstuur `/PV-V1-T1-U-NIR`).
 
-**Täpsus (issue #76 järeltäiendus):** `scrollIntoView({block:"center"})` asendati
+**Täpsus (järeltäiendus):** `scrollIntoView({block:"center"})` asendati
 konteineri enda kerimisega, mis paneb annotatsiooni ülaserva ~12px skrolleri
 ülaserva alla (ankur on nullkõrgusega `<div>`, keskele kerimine jättis sisu
 pooleldi ekraanist välja). Lazy-pisipildid ankru kohal laadivad pärast kerimist ja

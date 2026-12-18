@@ -1,6 +1,6 @@
 # Arhiivipakett (Preservica)
 
-`build-archive-package.mjs` koostab **isemajandava paketi**, mida saab Preservicasse arhiveerida ja mida saab hiljem vaadata ilma Notke serverite, pildiserveri või paigaldamiseta. Vt issue #53. Praegu prototüüp: 2D pildid (ka Choice/kihid), 3D mudelid koos mõõtepunktidega ja lehtede sisukord töötavad; Preservicasse saatmine on tegemata.
+`build-archive-package.mjs` koostab **isemajandava paketi**, mida saab Preservicasse arhiveerida ja mida saab hiljem vaadata ilma Notke serverite, pildiserveri või paigaldamiseta. Vt. Praegu prototüüp: 2D pildid (ka Choice/kihid), 3D mudelid koos mõõtepunktidega ja lehtede sisukord töötavad; Preservicasse saatmine on tegemata.
 
 ## Kasutamine
 
@@ -137,14 +137,14 @@ Lahtine: kas ingestida üks ZIP (struktuur püsib, aga üksikfailid pole Preserv
 | Standardvaataja: Mirador (2D) + Aleph (3D) **(näidispaketis kasutusel)** | Mirador töötab juba; avatud standardid; vähe oma hooldatavat koodi | Pole Notke kujundust; 3D ja 3D-annotatsioonid tuleb eraldi lisada ja siduda |
 | Notke veebirakendus staatilise vaatajana | Sama välimus ja käitumine mis saidil, 2D ja 3D koos | Eraldi build, mis peab töötama ilma serveri ja Directuseta; iga saidi muudatus võib seda mõjutada |
 
-Soovitus: standardvaatajad. Arhiivis on peamine, et originaalid ja IIIF manifestid on loetavad ka teiste tööriistadega; vaataja on abivahend. Notke enda vaataja tasub teha siis, kui tellija nõuab, et arhiivist avanev vaade oleks saidiga samane. Suurused on mõõdetud issue #53 kommentaaris.
+Soovitus: standardvaatajad. Arhiivis on peamine, et originaalid ja IIIF manifestid on loetavad ka teiste tööriistadega; vaataja on abivahend. Notke enda vaataja tasub teha siis, kui tellija nõuab, et arhiivist avanev vaade oleks saidiga samane. Suurused on mõõdetud kommentaaris.
 
 ## Piirangud / veel tegemata
 
 - `checksums.sha256` katab kujutised ja logod, mitte manifeste, vaatajat ega README-d.
 
 - `serve.ps1` / `start-windows.bat` **ei ole päris Windowsis testitud**, ainult kirjutatud PowerShell 5 API-de järgi. Testi enne kasutuselevõttu.
-- Kogu saiti ühe lipuga ei võeta: nimeta ülemlehed `--tree` abil. Preservica ingest on issue #53 hilisem samm.
+- Kogu saiti ühe lipuga ei võeta: nimeta ülemlehed `--tree` abil. Preservica ingest on hilisem samm.
 - Tiled (IIIF Level 0) veel pole; suured pildid laetakse tervikuna, mis on aeglane.
 
 ## Testid

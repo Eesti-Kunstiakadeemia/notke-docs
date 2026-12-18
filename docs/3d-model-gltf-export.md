@@ -1,4 +1,4 @@
-# 3D-mudelite glTF eksport (2026-09-28)
+# 3D-mudelite glTF eksport
 
 Kokkuvõte, milliste `gltf-transform` seadetega Sketchfab'ist eksporditud
 `scene.gltf` (+ `scene.bin` + `textures/`) mudeleid `.glb`-ks konverteerida,
@@ -70,7 +70,7 @@ mudelite jaoks kasuta siiski ülal toodud ühildumis-esmast käsku.
 - CSP `blob:` fix embedded tekstuuride jaoks: vt Directuse laienduse README/DEPLOYMENT ja `k8s/traefik-middleware.yaml` (`directus-csp-override`)
 - Upstream issue teistele `directus-iiif` kasutajatele: [Archaeovision/directus-iiif#2](https://github.com/Archaeovision/directus-iiif/issues/2)
 
-## OBJ (+ MTL + tekstuur) → GLB (2026-11-09)
+## OBJ (+ MTL + tekstuur) → GLB
 
 Kui lähtematerjal on `.obj` (nt `Notke_web_set2_3D_obj2glb_H/`: 17 mudelit, 9–205 MB
 OBJ-i, kõrval `.mtl` või `.obj.mtl` ja `.jpg` tekstuur), on kaks sammu:
@@ -112,7 +112,7 @@ Sketchfabi mudelid on juba õiges orientatsioonis, neile seda **ei** rakendata.
 14 OBJ mudelile rakendati pööre; **pööramata** jäid `Notke_Maarja-center_pillow`, `Notke_Maarja_01_bc-K` ja `Notke_Maarja_figure_after_clean_face-only` (need olid juba õiges asendis). Esikülg (kummale poole figuur vaatab) tuleb
 vaaturis üle vaadata, vajadusel lisa 180° pööre ümber Y.
 
-### Materjal: unlit (2026-11-10) — ilma selleta on OBJ-mudelid vaaturis kahvatud
+### Materjal: unlit — ilma selleta on OBJ-mudelid vaaturis kahvatud
 
 **Probleem.** `obj2gltf` teeb vaikimisi PBR-materjali. Fotogrammeetria tekstuuris on valgus juba sees
 (*baked lighting*), seega valgustab vaatur seda peale veel. Notke 3D-vaatur (`AlephIIIF.tsx`, teek
@@ -146,7 +146,7 @@ failiga eraldi testitud.
 **Märkus.** Enne seda (2026-11-09) tehtud 16 OBJ-mudelit kaustas `/Volumes/T7/3d/Notke_web_set2_obj2glb/`
 on **PBR** (mitte unlit) ja tuleb sama käsuga uuesti teha; `Notke_Maarja_01_bc-K_unlit-test.glb` on esimene unlit.
 
-## Olemasolevad GLB-d (nt Metashape) → veebi-GLB (2026-11-13)
+## Olemasolevad GLB-d (nt Metashape) → veebi-GLB
 
 Kui lähtefail on juba `.glb` (tekstuur sees), jääb `obj2gltf` ära, ülejäänud töövoog on sama.
 Skript `scripts/glb-batch.mjs` (ainult Node, töötab ka Windowsis):
@@ -168,7 +168,7 @@ Kasutab paketti `@gltf-transform/cli` (`npm i -g @gltf-transform/cli`). Skript l
 `%APPDATA%\\npm`, projekti `node_modules`) ja käivitab CLI otse Node'iga, seega **PATH-is ei pea olema ei `npm` ega `gltf-transform`**
 (toimib ka portatiivse/standalone Node'iga Windowsis).
 
-### Kontroll enne Directusesse üleslaadimist (2026-12-15)
+### Kontroll enne Directusesse üleslaadimist
 
 Põhjus: 2026-12-11 selgus, et 5 lehel kasutusel olevat mudelit (F14, F15, F17, F18, F21) polnud skriptist läbi lastud.
 Need olid Metashape'i originaalid (PBR, 8192² tekstuur, 28–43 MB) ja vaaturis oli nägu valge. Directus ei märka seda,

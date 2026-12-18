@@ -1,23 +1,17 @@
-# Info ("i") nupp + popover (2026-09-07, täiendatud 2026-09-29)
+# Info ("i") nupp + popover
 
 Taaskasutatav i-nupp ja popover IIIF-vaaturi navigatsioonis, TAGASI-nupust
 vasakul (desktop). Popover kuvab aktiivse kujutise **pealkirja** ja rea
 **"Autor: <nimi>, <kuupäev>"** — üks plokk kujutise kohta (IIIF Choice puhul
 üks plokk kihi kohta). Sama komponent on mõeldud hiljem taaskasutamiseks
-fotode metaandmete eraldi paneelil (issue #28).
+fotode metaandmete eraldi paneelil.
 
 **Nupp on nähtav niipea kui kujutisel on ÜLDSE midagi näidata — pealkiri VÕI
-autor VÕI kuupäev** (issue #56, jätk #41-le). Kui autorit/kuupäeva pole, aga
+autor VÕI kuupäev** (jätk #41-le). Kui autorit/kuupäeva pole, aga
 pealkiri on, kuvab popover ainult pealkirja, ilma "Autor:"/"Kuupäev:"
 reata. Nupp on peidus ainult siis, kui tõeliselt EI OLE midagi näidata (pole
 pealkirja fallback-ahelas ega autorit/kuupäeva) — vt "Lahtine küsimus" allpool.
 
-Issue: #41,
-#56 (title-only
-fallback).
-Testid: **tests/info-popover.spec.ts** +
-manifesti-ehitamise osa
-**tests/iiif-manifest-thumbnails.spec.ts**.
 
 ---
 
@@ -29,8 +23,8 @@ tasandil — sama koht kui `requiredStatement`. Manifesti ehitab
 
 | IIIF väli | Allikas (Directus) | Märkus |
 |---|---|---|
-| `body.label` | Tavapilt: `directus_files.title`. **IIIF Choice kiht: AINULT** `manifest_items.translations` `file1`/`file2` (issue #54) — tõlke puudumisel pole `label`-it üldse, `directus_files.title` **ei ole** Choice kihil fallback | tavapildi pealkiri (ja Choice-liuguri kiibi tekst); **Choice-kihi popoveri pealkiri EI kasuta seda** — vt `body.title` allpool |
-| `body.title` | **Ainult Choice kiht.** `buildImageBody()`-lt päritud title-põhine `label` (`directus_files.title`), salvestatud enne kui `buildImageCanvas()` selle liuguri-sildiga üle kirjutab/kustutab | popoveri ploki pealkiri Choice kihi puhul (issue #56 järelparandus) — kujutise oma nimi, mitte liuguri tõlgitud silt |
+| `body.label` | Tavapilt: `directus_files.title`. **IIIF Choice kiht: AINULT** `manifest_items.translations` `file1`/`file2` — tõlke puudumisel pole `label`-it üldse, `directus_files.title` **ei ole** Choice kihil fallback | tavapildi pealkiri (ja Choice-liuguri kiibi tekst); **Choice-kihi popoveri pealkiri EI kasuta seda** — vt `body.title` allpool |
+| `body.title` | **Ainult Choice kiht.** `buildImageBody()`-lt päritud title-põhine `label` (`directus_files.title`), salvestatud enne kui `buildImageCanvas()` selle liuguri-sildiga üle kirjutab/kustutab | popoveri ploki pealkiri Choice kihi puhul (järelparandus) — kujutise oma nimi, mitte liuguri tõlgitud silt |
 | `body.metadata[]` → *Autor* | `directus_files.creator` | `{ label: {et:["Autor"],en:["Creator"]}, value: {none:[...]} }` |
 | `body.metadata[]` → *Kuupäev* | `directus_files.date` | **kujutise loomise kuupäev**; vaba-teksti string, läheb manifesti muutmata (lubab "u. 1930") |
 | `canvas.requiredStatement` + `body.requiredStatement` | `directus_files.creator` | atributsioon/õigused, mida vaatur *peab* näitama — **muutmata jäetud**; popoveris ei kuvata |
@@ -64,10 +58,10 @@ allpool "Tõlgitav kihi-silt"); tavapildil jääb see alles.
 kuvab kihi-silte. `.iiif-choice-label` sai `max-width` + `text-overflow:
 ellipsis` (`global.scss`) — pikk silt muidu
 lükkab liuguri zoom-nuppude peale (algselt `directus_files.title`
-regressioonina avastatud ja parandatud; issue #54 järel testitakse seda
+regressioonina avastatud ja parandatud; nüüd testitakse seda
 tõlgitud sildiga, vt allpool).
 
-**Tõlgitav kihi-silt (issue #54):** `directus_files.title` on faili enda
+**Tõlgitav kihi-silt:** `directus_files.title` on faili enda
 üldnimi (jagatud, kus iganes seda faili kasutatakse), pole tõlgitav ja on
 tihti failinimest tuletatud ning liiga pikk. `manifest_items` sai
 per-Choice-paar tõlkeväljad `file1`/`file2` (`languages_code` kaupa)
@@ -85,7 +79,7 @@ title-põhise `label`-i Choice kihilt (`delete body.label`), kui tõlget
 pole — see puudutab **ainult Choice kihte**, tavapildi `body.label` jääb
 `directus_files.title`-põhiseks (ülal).
 
-**Issue #56 järelparandus — popoveri pealkiri lahutatud liuguri sildist:**
+**Järelparandus — popoveri pealkiri lahutatud liuguri sildist:**
 info-popoveri `blockFor()` (vt allpool) luges algul sama `body.label`-it,
 mistõttu Choice-kihi popoveri pealkiri kadus koos liuguri-sildiga (tõlke
 puudumisel langes tagavaraks ordinal "1. kiht", ehkki kujutisel oli oma
@@ -119,7 +113,7 @@ Renderdusreeglid:
 - `blocks` antud → renderdatakse kohe serveris;
 - `manifestUrl` antud → konteiner algab `hidden`, klient täidab sisu ja näitab
   nuppu **niipea kui aktiivsel kujutisel on üldse mingi info — pealkiri VÕI
-  autor/kuupäev** (issue #56; varem nõudis see kitsamalt autorit/kuupäeva);
+  autor/kuupäev** (varem nõudis see kitsamalt autorit/kuupäeva);
   uueneb `iiifcanvaschange` / `iiifmanifestchange` peale (debounce 60 ms,
   avatud popoverit ei peideta enne sulgemist);
 - kumbki puudub → komponent ei renderda midagi.
@@ -146,11 +140,11 @@ Ainus koht, mis seob manifesti popoveri kujuga:
   `"Autor: X, 2025"` (esimese välja label prefiksiks, väärtused komaga);
 - `deriveCanvasInfo(manifest, canvasIndex, locale)` → `{ blocks }`:
   loeb painting `body`. **Üks plokk kujutise kohta** = `{ heading, lines }`;
-  heading = `body.title` (ainult Choice kihil, issue #56 järelparandus) →
+  heading = `body.title` (ainult Choice kihil, järelparandus) →
   `body.label` (kujutise pealkiri tavapildil; Choice-liuguri silt, kui
   `title`-t pole) → fallback canvas'e/manifesti label või `"1. kiht"` /
   `"2. kiht"`. Choice → üks plokk kihi kohta.
-  **`blockFor()` (issue #56):** ploki loomiseks piisab, kui `heading` VÕI
+  **`blockFor()`:** ploki loomiseks piisab, kui `heading` VÕI
   autor/kuupäeva-rida on olemas — kui autorit/kuupäeva pole, on `lines: []`
   (popover näitab siis ainult pealkirja). Ainult siis, kui MÕLEMAD on tühjad
   (pole ka pealkirja fallback-ahelas), plokki ei looda ja `blockFor()` tagastab
@@ -220,7 +214,7 @@ kunagi laetakse.)
   manifesti; kogu fail `serial` — nagu `mobile-view.spec.ts` — et mitte
   Directust üle koormata): i-nupp puudub kui **tõeliselt midagi** pole (pole
   pealkirja fallback-ahelas ega metaandmeid); ilmub kui on **kas pealkiri VÕI
-  autor/kuupäev** (issue #56) — pealkirja-only puhul popover näitab ainult
+  autor/kuupäev** — pealkirja-only puhul popover näitab ainult
   pealkirja, ilma "Autor:"-reata; TAGASI-st vasakul; popover must/valge/215px/
   12px; klõps avab vasakule; sisu = pealkiri + "Autor: …" rida (HTML ei
   interpreteerita); Choice = plokk kihi kohta; Esc + väline klõps sulgeb; "i"
@@ -243,7 +237,7 @@ lisakaitse. Prod on staatiline HTML — seal seda ei ole.
 
 ---
 
-## Litsents, kopeeri viide ja sügavlink (issue #68)
+## Litsents, kopeeri viide ja sügavlink
 
 Kujutise i-popoveris on nüüd kolm lisa: rida **Litsents: <nimi>**, nupp
 **Kopeeri viide** (et) / **Copy citation** (en) ja sügavlink `/<slug>#<file-uuid>`,
@@ -327,7 +321,7 @@ mis avab selle kujutise canvase.
   on kätte saadud) ja `hashchange`-il. Vastet ei ole → canvas jääb nii nagu oli.
 - Choice-canvasel avatakse canvas; liugur jääb vaikimisi kihile.
 
-### Testid (issue #68)
+### Testid
 
 - `tests/citation.spec.ts` — viite täpne string, autori/pealkirja/litsentsi vaikeväärtused, kellaaeg ja aastavahetus, et/en URL.
 - `tests/iiif-manifest-thumbnails.spec.ts` — litsentsikirje (salvestatud väärtus, tühi → `CC BY 4.0`), `notke:fileId`, `notke:citationAuthor`.
@@ -337,9 +331,6 @@ mis avab selle kujutise canvase.
 
 # Osa 2: i-nupp ka HTML-sisu piltidele (Uurimismeetodid / Ikonograafia)
 
-Issue: #41 "Osa 2".
-Testid: **tests/info-popover-html-images.spec.ts**
-(fikstuur + päris brauseri E2E).
 
 Vasak külgriba (`IIIFSidebarAnnotations.tsx`)
 renderdab `research` / `iconography` välja rikastekstina
@@ -348,7 +339,7 @@ renderdab `research` / `iconography` välja rikastekstina
 pealkirja/autori/kuupäevaga — aga info elab **HTML-i sees**, sest suvaline
 IIIF-vaatur (nt Mirador) lihtsalt renderdab selle stringi.
 
-**Issue #56:** mähkimiseks piisab, kui failil on **pealkiri VÕI
+mähkimiseks piisab, kui failil on **pealkiri VÕI
 autor/kuupäev** — varem nõudis see kitsamalt autorit/kuupäeva, jättes
 pelgalt pealkirjaga failid mähkimata. Kui autorit/kuupäeva pole, jääb
 `<figcaption>`-i ainult `notke-img-title` span (ilma `notke-img-byline`
@@ -369,7 +360,7 @@ Iga `<img src="…/assets/<uuid>…">`, mille Directuse failil on `creator` ja/v
 
 - `<figcaption>` sees: **`<span class="notke-img-title">`** (`directus_files.title`,
   kui olemas) + `<br>` + **`<span class="notke-img-byline">`** (krediidirida).
-  **Kumbki span võib puududa (issue #56):** title puudub → ainult byline-span
+  **Kumbki span võib puududa:** title puudub → ainult byline-span
   (nagu enne); byline puudub (pole creator'it/date'i) → ainult title-span,
   **ilma `<br>`-ita** (mitte tühja byline-span'iga). Mõlemad puudu → `<img>`
   jääb muutmata, vt allpool.
@@ -437,14 +428,14 @@ tabist + kokkuklapitud olekust + locale-st):
 2. igaühe jaoks (üks kord, `figure.dataset.notkeInfoInjected` guard):
    loeb `figcaption` `.notke-img-title` (→ pealkiri) ja `.notke-img-byline`
    (→ rida; fallback kogu figcaption `textContent`, aga **ainult kui pealkirja
-   spani pole** — issue #56: title-only figcaption'i puhul ei tohi title'i
+   spani pole** — title-only figcaption'i puhul ei tohi title'i
    teksti korduvalt rea väärtuseks lugeda), süstib `<figure>`-sse i-nupu
    popoveri **sama DOM/klassidega kui `InfoPopover.astro`**
    (`.info-popover.info-popover--left[data-info-popover]` > `.info-popover-trigger`
    + `.info-popover-panel` > `.info-popover-panel-inner` > `.info-popover-block`
    > `.info-popover-block-heading`? + `.info-popover-block-line`?), tekst
    `textContent`-iga (mitte `innerHTML` — HTML ei interpreteerita).
-   **Süstitakse niipea kui pealkiri VÕI rida on olemas** (issue #56; varem
+   **Süstitakse niipea kui pealkiri VÕI rida on olemas** (varem
    nõudis see kitsamalt rida) — kumbki `<p>` element luuakse ainult siis, kui
    selle sisu on olemas (mitte tühjana).
 3. kutsub **`refreshInfoPopovers()`** (`infoPopover.ts`) —
@@ -466,7 +457,7 @@ ava/sulge/Esc/väline-klõps) — popover "lihtsalt töötab", kui DOM on paigas
 .iiif-annotation-html .notke-img-credit { display: none; } // Mirador-fallback peidus
 ```
 
-**Issue #56 — üksik-pealkirja kontroll:** `.info-popover-block { gap: 4px }`
+**Üksik-pealkirja kontroll:** `.info-popover-block { gap: 4px }`
 kehtib ainult olemasolevate laste vahel; kuna `renderContent()`
 (`infoPopover.ts`) ja `buildFigureInfoPopover()`
 (`IIIFSidebarAnnotations.tsx`) loovad `.info-popover-block-line` `<p>`-i
@@ -480,7 +471,7 @@ plokil tühja rida ega liigset `gap`-i — CSS-i muutust ei olnud vaja.
   pildita/mitte-`/assets/` HTML, `locale = "en"`; `buildPageManifest()` niidistab
   `filesById` → `metadata` "Uurimismeetodid"/"Ikonograafia" `value` sisaldab
   `<figure class="notke-figure">`-i; per-locale label; tühjade väljade korral pole
-  `<figure>`-t. **Issue #56:** ainult pealkirjaga fail (ilma creator/date'ita) →
+  `<figure>`-t. ainult pealkirjaga fail (ilma creator/date'ita) →
   mähitakse ikkagi, ainult title-span, ilma byline-span'ita ja ilma `<br>`-ita;
   regressioonitest fikseerib, et fail ilma title'i, creator'i ega date'ita jääb
   endiselt puutumata (lahtise küsimuse otsus).
@@ -489,7 +480,7 @@ plokil tühja rida ega liigset `gap`-i — CSS-i muutust ei olnud vaja.
   avab popoveri pealkirja + "Autor: …" reaga; Esc + väline klõps sulgeb; HTML
   krediidiväärtuses renderdub tekstina; figure-ta `<img>` → i-nuppu ei teki;
   tab-vahetus (Ikonograafia ↔ Uurimismeetodid) hoiab nupud korras, topelt-nuppe
-  ei teki. **Issue #56:** ainult pealkirjaga figure → i-nupp ilmub ikkagi,
+  ei teki. ainult pealkirjaga figure → i-nupp ilmub ikkagi,
   popover näitab ainult pealkirja, ilma reata ja ilma liigse tühja ruumita.
 - **Päris brauseri E2E, mobiil 375×812** — **erinevalt Osa 1 navi-nupust**
   (mis on desktop-only, `.iiif-nav`-i nurgakastis), **see nupp mobiilis EI

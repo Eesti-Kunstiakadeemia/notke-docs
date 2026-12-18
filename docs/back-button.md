@@ -1,4 +1,4 @@
-# TAGASI-nupu loogika (issue #10)
+# TAGASI-nupu loogika
 
 IIIF-vaaturi navi "TAGASI" / "BACK" link (`#iiif-back-link`, src/components/IIIIF.astro).
 Nupp on olemas ainult mitte-avalehe lehtedel (`appearance === "arrows"`).
@@ -10,11 +10,11 @@ Nupp on olemas ainult mitte-avalehe lehtedel (`appearance === "arrows"`).
    eraldi mehhanism SSR-i arvutatud lingist, et see töötaks ka staatilises buildis.
 2. **Lehe parent** (`parentRoute`, Directuse `parent_id`) — SSR arvutab `buildNavHref(parentRoute.slug)`.
    Sisuta (content-less) vahelehed jäetakse vahele, kuni leitakse sisuga parent
-   (`resolveActualParent()` `[slug].astro`-s, sama loogika `en/[slug].astro`-s, issue #63).
+   (`resolveActualParent()` `[slug].astro`-s, sama loogika `en/[slug].astro`-s).
 3. **Avaleht** — parendita lehel `withLocalePrefix("/", locale)`: `/` (et) või `/en/` (en).
 
 Locale: `withLocalePrefix()` (src/utils/iiifAnnotations.ts)
-lisab inglise lehel `/en`-prefiksi (issue #62); tekst tuleb `m.back({}, { locale })`-ist.
+lisab inglise lehel `/en`-prefiksi; tekst tuleb `m.back({}, { locale })`-ist.
 
 ## Kuidas `?prev=` tekib
 
@@ -23,7 +23,7 @@ lisab inglise lehel `/en`-prefiksi (issue #62); tekst tuleb `m.back({}, { locale
 - Annotatsiooni appLink (`buildAppLink(appLink, slug, locale)`) lisab `?prev=<praegune slug>`,
   seega teisele lehele hüpanud kasutaja saab TAGASI-ga algsele lehele.
 
-## Esilehe vaated (issue #10 põhisoov)
+## Esilehe vaated
 
 Esilehe "vaated" (nt PV-V1, PV-V2, PV-V3) on eraldi lehed oma slug'iga, seega on vaade
 URL-is juba olemas: `/PV-V3` on otselink konkreetsele vaatele. Vaatest edasi liikudes

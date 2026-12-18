@@ -1,10 +1,9 @@
-# IIIF Collection endpoint (issue #47)
+# IIIF Collection endpoint
 
 `GET /api/iiif-collection/{slug}` tagastab IIIF Presentation 3.0 **Collection**'i,
 mis grupeerib lehe **otsesed alamlehed** (`pages.parent_id` hierarhia) sirvitavaks
 nimekirjaks. Vastav manifesti endpoint on `/api/directus-manifest-dynamic/{slug}`.
 
-Issue: #47.
 
 ## Kogumi valimine (automaatne)
 
@@ -101,7 +100,7 @@ Testimine Mirador'is (kohalik dev-server):
 
 Mirador laeb JS-i CDN-ist (`mirador@latest`), nii et vajab internetiühendust.
 
-## Seos arhiivipaketiga (#53)
+## Seos arhiivipaketiga
 
 Arhiivipakett peab olema isemajandav ja vaadatav ilma Notke serveriteta. Kollektsioonide loogika kandub sinna sama koodiga: `buildIIIFCollection()` ja `buildIIIFRootCollection()` on puhtad funktsioonid, mis ei vaja Directust ega serverit, ainult lehtede loendit.
 
