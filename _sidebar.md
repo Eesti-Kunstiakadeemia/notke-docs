@@ -1,0 +1,8 @@
+- [Avaleht](README.md)
+- [3D-mudelite glTF eksport (2026-09-28)](docs/3d-model-gltf-export.md)
+- [TAGASI-nupu loogika (issue #10)](docs/back-button.md)
+- [IIIF Collection endpoint (issue #47)](docs/iiif-collection.md)
+- [Info ("i") nupp + popover (2026-09-07, täiendatud 2026-09-29)](docs/info-popover.md)
+- [Mobiilivaade (2026-09-04)](docs/mobile-view.md)
+- [Testimine](docs/testing.md)
+- [Arhiivipakett (Preservica)](scripts/archive-package.md)
