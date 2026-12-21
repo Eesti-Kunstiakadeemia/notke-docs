@@ -111,6 +111,8 @@ Igal lehel on päises Notke logo (vektor; `public/notke-logo.svg`, vajadusel `pu
 
 **Nõue 3D lehtedele (2026-12-09):** igast 3D stseenist piisab neljast vaatest (eest, tagant, mõlemalt küljelt) ja need mahuvad **ühele lehele**. Skript teeb neli vaadet 2×2 ruudustikuna ühele lehele ja sellel lehel **muud teksti ei ole** (ainult vaadete nimed). Mudeli failinimi ja annotatsioonide nimekiri tulevad järgmisele lehele. Kui vaade on tühi (mõned mudelid, nt skaneeritud näofragment, on avatud kestad, millel on ainult esikülje pind), jääb see koht tühjaks, märketa.
 
+**Korduvad ja tühjad tekstid (2026-12-21):** kui lehe tekstiplokk (ikonograafia, uurimismeetodid) on juba varem PDF-is trükitud või on tühi, jäetakse kogu plokk koos pealkirjaga ära (viiteid „vt eespool“ ei tehta). Test: `tests/archive-pdf-metadata.spec.ts`.
+
 **Nõue Choice'ile (2026-12-09):** kui IIIF manifestis on `Choice` (nt infrapuna / ultraviolett, vaatajas liugurina ühelt pildilt teisele), kasutatakse PDF-is ainult **esimest** pilti. Skript teeb nii (`canvasHtml`). Teised kihid jäävad paketti (`originals/`).
 
 Piirangud: pole PDF/A; video ja interaktiivne 3D puuduvad; 3D vaated eeldavad, et mudel on algasendis eestvaates (nimed "eest / küljelt / tagant" tulenevad sellest).
