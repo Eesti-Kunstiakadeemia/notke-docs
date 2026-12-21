@@ -20,7 +20,7 @@ Logi Directusesse ja ava vasakust menüüst **Publitseerimine**. Keri jaotiseni 
 Vaata sama lehe allosas välja **Preservica staatus**:
 
 - **saadetud** või tühi – võid käivitada;
-- **töötleb** – eelmine saatmine on Preservicas veel pooleli. **Ära käivita**: uut saatmist ei tehta ja jooks märgitakse ebaõnnestunuks.
+- **töötleb** – eelmist saatmist pole veel kinnitatud. Võid siiski käivitada: kõigepealt kontrollitakse Preservicast, kas see on kohale jõudnud. Kui ei ole, siis uut saatmist ei tehta ja jooks märgitakse ebaõnnestunuks.
 
 ## 3. Käivitamine
 
@@ -76,6 +76,6 @@ Staatust kontrollitakse automaatselt umbes kord tunnis, kuid vahel võib kontrol
 
 | Olukord | Mida teha |
 |---|---|
-| **Tulemus** on *ebaõnnestus* | Kontrolli, kas staatus polnud käivitamise ajal *töötleb*. Kui ei olnud, proovi uuesti. Kordumisel saada tehnilisele toele **Ava töövoo logi** link. |
+| **Tulemus** on *ebaõnnestus* | Kui staatus oli käivitamise ajal *töötleb*, ei olnud eelmine saatmine veel Preservicas kohal: oota ja proovi hiljem uuesti. Muul juhul proovi kohe uuesti. Kordumisel saada tehnilisele toele **Ava töövoo logi** link. |
 | Staatus on *töötleb* üle poole päeva või *ei kinnitunud* | Pöördu tehnilise toe poole. Ära saada mitu korda järjest. |
 | Link ütleb *Search Error* | Fail pole veel avalikult nähtav või Digivaramu on ajutiselt maas. Proovi hiljem; kui kordub, pöördu tehnilise toe poole. |

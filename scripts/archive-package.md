@@ -113,7 +113,7 @@ Igal lehel on päises Notke logo (vektor; `public/notke-logo.svg`, vajadusel `pu
 
 **Korduvad ja tühjad tekstid (2026-12-21):** kui lehe tekstiplokk (ikonograafia, uurimismeetodid) on juba varem PDF-is trükitud või on tühi, jäetakse kogu plokk koos pealkirjaga ära (viiteid „vt eespool“ ei tehta). Test: `tests/archive-pdf-metadata.spec.ts`.
 
-**Pealkirjad (2026-12-21):** lehtede pealkirjade suurus järgib sisukorra taset (20 / 17 / 15 / 13 pt), neist allpool on plokkide pealkirjad „Ikonograafia“ ja „Uurimismeetodid“ (11,5 pt) ning tekstisisesed pealkirjad (10,5 pt). Pealkiri ei jää lehe lõppu, vaid läheb koos järgneva sisuga uuele lehele. Test: `tests/archive-package.spec.ts`.
+**Pealkirjad (2026-12-21):** lehtede pealkirjade suurus järgib sisukorra taset (20 / 17 / 15 / 13 pt), neist allpool on ploki pealkiri „Ikonograafia“ (11,5 pt) ning tekstisisesed pealkirjad (10,5 pt). Pealkiri ei jää lehe lõppu, vaid läheb koos järgneva sisuga uuele lehele. Plokil „Uurimismeetodid“ oma pealkirja ei ole (meetodi nimi on juba lehe pealkirjas) ja lehe pealkirja kohal ei näidata asukoharada (nt „Vaade 3 › Neitsi Maarja“). Test: `tests/archive-package.spec.ts`, `tests/archive-pdf-metadata.spec.ts`.
 
 **Nõue Choice'ile (2026-12-09):** kui IIIF manifestis on `Choice` (nt infrapuna / ultraviolett, vaatajas liugurina ühelt pildilt teisele), kasutatakse PDF-is ainult **esimest** pilti. Skript teeb nii (`canvasHtml`). Teised kihid jäävad paketti (`originals/`).
 
