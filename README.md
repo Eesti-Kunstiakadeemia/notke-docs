@@ -6,6 +6,9 @@ IIIF vaaturid, annotatsioonid, arhiivipakett ja sellega seotud tööriistad.
 > See sait on genereeritud. Allikas on privaatne repo `notke-uuringud` (kaustad `docs/` ja `scripts/`),
 > mis avaldab siia failid, mis on loetletud failis `.github/docs-public.txt`, iga kord kui `master` muutub.
 > Ära muuda siinseid lehti käsitsi: järgmine sünkimine kirjutaks muudatused üle.
+>
+> Sünkimine autentib organisatsiooni enda GitHub App'iga (`notke-docs-sync`, õigus ainult sellele repole), mitte kellegi isikliku
+> tokeniga. Seega ei sõltu avaldamine ühegi inimese kontost ega tokeni aegumisest.
 
 ## Lehed
 
